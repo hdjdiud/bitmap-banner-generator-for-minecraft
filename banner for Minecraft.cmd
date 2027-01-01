@@ -1,4 +1,4 @@
-﻿@echo off
+@echo off
 chcp 65001 > nul
 set "SELF=%~f0"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Content -LiteralPath $env:SELF -Encoding UTF8 | Select-Object -Skip 6 | Out-String | Invoke-Expression"
@@ -39,6 +39,7 @@ if ($fntOffset -lt 0) {
 }
 
 $h = $b[$fntOffset + 88]
+$firstChar = $b[$fntOffset + 95]
 Write-Host "=== Bitmap Banner Generator (Type ':exit' or ':q' to quit) ===" -ForegroundColor Green
 
 while ($true) {
@@ -82,8 +83,8 @@ while ($true) {
 
         for ($c = 0; $c -lt $chs.Count; $c++) {
             $ch = $chs[$c]
-            $adj = if ($ch -ge 0xA1) { 48 } else { 58 }
-            $off = [BitConverter]::ToUInt16($b, $fntOffset + 118 + (($ch + $adj) * 4) + 2) - 8
+            $charIdx = $ch - $firstChar
+            $off = [BitConverter]::ToUInt16($b, $fntOffset + 118 + ($charIdx * 4) + 2)
             $row = $b[$fntOffset + $off + $y]
 
             for ($x = 7; $x -ge 0; $x--) {
