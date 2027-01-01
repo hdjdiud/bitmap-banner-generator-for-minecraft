@@ -1,4 +1,4 @@
-# Minecraft Bitmap Banner Generator
+# bitmap banner generator for minecraft
 
 Windows標準のビットマップフォント（`vga932.fon` / 8×18px）を読み取り、マインクラフトの建築用ドット絵設計図をコンソールに表示する1ファイル完結型のツールです。
 
